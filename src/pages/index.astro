@@ -1,5 +1,110 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Meddy Ben Ayed',
+  url: Astro.site?.toString(),
+  image: new URL('/photo.jpg', Astro.site).toString(),
+  jobTitle: 'Co-founder, CEO',
+  worksFor: { '@type': 'Organization', name: 'Bahar Systems' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Fremont',
+    addressRegion: 'CA',
+    addressCountry: 'US',
+  },
+  email: 'Meddybayed@gmail.com',
+  sameAs: ['https://linkedin.com/in/meddybayed'],
+};
+
+const roles = [
+  {
+    org: 'Hayward Flight', role: 'Engineering intern', when: 'June 2025 to Aug 2025',
+    did: [
+      'Assisted with aircraft repair, designed and wired security camera systems, developed the company website, and digitized their waivers and forms.',
+      'Cold called to expand business; gained hands-on experience with aircraft and consumer relations.',
+    ],
+  },
+  {
+    org: 'Kohi Gum Automation Engineering', role: 'Engineering intern', when: 'Summer 2025',
+    did: [
+      'Designed new production machines to better produce caffeinated energy gum and assisted with automation projects that optimized efficiency ahead of product launch.',
+      'Strengthened CAD, prototyping, and teamwork skills in a manufacturing environment.',
+    ],
+  },
+  {
+    org: 'Cal Poly SLO', role: 'Researcher, Engineering Possibilities Program', when: 'Summer 2025',
+    did: [
+      'Explored engineering disciplines through hands-on labs in a summer residential college program.',
+      'Programmed NVIDIA Jetson Nanos for autonomous vehicle guidance control and used CAD tools to design plastic molds for casting.',
+    ],
+  },
+  {
+    org: 'Autoservice AI', role: 'Engineering intern', when: 'Summers 2023 to Feb 2025',
+    did: [
+      'Designed and tested AI systems for automotive dealerships; tested models and released bug patches.',
+      'Landed 20+ clients, attended a Ford/MOPAR conference, and earned a commendation from the CTO for technical and business impact.',
+    ],
+  },
+  {
+    org: 'Stanford iGEM Bioengineering', role: 'Researcher', when: 'Summer 2024',
+    did: [
+      'Conducted CRISPR research under a Stanford mentor, designing a lightweight noninvasive device to monitor blood vessel health.',
+      'Ran experiments and presented findings to judges in a competitive setting.',
+    ],
+  },
+];
+
+const projects = [
+  {
+    name: 'Payallio', kind: 'Social impact, web and product',
+    text: 'Created a QR code platform to facilitate in-person, cashless donations for homeless individuals in an increasingly digital society. Built a web portal to manage donations and balances per individual, launched Payallio.com, submitted a provisional patent, and presented to Oakland City Hall.',
+  },
+  {
+    name: 'Hybrid go-kart', kind: 'Mechanical, independent',
+    text: 'Independently designed and built a hybrid go-kart. Engineered a novel method to combine power from two independent powertrains rotating at different RPMs and merge their output to a single drive axle, solving a real mechanical coupling problem from scratch.',
+  },
+  {
+    name: 'UAV drone design', kind: 'Hardware, aerospace',
+    text: 'Worked with a team to design, budget, and build fixed-wing UAV drones. Ran computational fluid dynamics (CFD) simulations to optimize lift-to-drag ratio and minimize energy consumption across both aerodynamic and electronic systems.',
+  },
+  {
+    name: 'SNAP Kids special needs aquatics', kind: 'Athletics, community',
+    text: 'Volunteer swim instructor for kids with disabilities since 2022. Created adaptive activities for a wide range of disabilities, built an inclusive environment, and developed lifelong water safety skills. Varsity swimmer and 3-year letterman advancing to MVAL Championships.',
+  },
+];
+
+const schools = [
+  {
+    name: 'Purdue University', when: 'Aug 2026 to May 2030', where: 'West Lafayette, IN',
+    text: ['B.S. Electrical Engineering, College of Engineering', 'Current freshman, Fall 2026'],
+  },
+  {
+    name: 'DraperU Entrepreneurship Residency', when: 'Summer 2025', where: 'San Mateo, CA',
+    text: ['Selected for competitive 5-week residency. Pitched Caelus Industries to Tim Draper and a panel of defense and aerospace investors. Networked with venture capitalists and deep-tech industry leaders.'],
+  },
+  {
+    name: 'American High School', when: 'June 2026', where: 'Fremont, CA',
+    text: [
+      'SAT: 1540',
+      'AP Computer Science A (4), AP Physics C, AP Calculus BC, AP US History (4), AP Government, AP Macroeconomics, AP Environmental Science, Honors Digital Electronics, Honors Principles of Engineering (PLTW)',
+      'NCS Scholar Athlete, MVAL Sectionals, Far Western Swim Championships, Junior Olympics',
+    ],
+  },
+  {
+    name: 'College dual enrollment', when: 'Summer 2024 to 2025', where: '',
+    text: ['CIS 36A: Intro to Programming Using Java, A (4 units)', 'GEOG C155: Intro to GIS with Lab, A (3 units)'],
+  },
+];
+
+const skills = [
+  ['Programming', ['Python', 'Java', 'C++', 'Arduino']],
+  ['Tools and hardware', ['CAD (Fusion 360, SolidWorks)', 'ESRI GIS software', 'NVIDIA Jetson (Orin NX, Nano)', 'Radar DSP, sensor fusion']],
+  ['AI and ML', ['YOLOv8, ONNX, TensorRT', 'Florence-2 (VLM)', 'Extended Kalman Filter', 'ZMQ pipeline architecture']],
+  ['Languages', ['English (native)', 'French (native)', 'Arabic (native)']],
+] as const;
 ---
 <Layout
   title="Meddy Ben Ayed"
@@ -7,385 +112,275 @@ import Layout from '../layouts/Layout.astro';
   canonical="/"
 >
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Meddy Ben Ayed",
-  "url": "https://meddybenayed.com",
-  "image": "https://meddybenayed.com/photo.jpg",
-  "jobTitle": "Founder & Engineer",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Caelus Industries"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Fremont",
-    "addressRegion": "CA",
-    "addressCountry": "US"
-  },
-  "email": "Meddybayed@gmail.com",
-  "sameAs": [
-    "https://linkedin.com/in/meddybayed"
-  ]
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-<!-- ─── HERO ─── -->
-<section class="hero">
-  <div class="hero-tag">FREMONT, CA</div>
-  <div class="hero-layout">
-    <div class="hero-text">
-      <h1 class="hero-name">Meddy<br/>Ben Ayed.</h1>
-      <p class="hero-desc">
-        Autonomous systems and robotics.
-      </p>
-      <p class="hero-quote">
-        "Life's outcome mirrors your outlook."
-      </p>
-      <div class="hero-meta">
-    <div class="hero-meta-item">
-      <div class="hero-meta-dot"></div>
-      <span class="hero-meta-text">Caelus Industries · $240K raised · $15M in LOIs</span>
-    </div>
-    <div class="hero-meta-item">
-      <div class="hero-meta-dot"></div>
-      <span class="hero-meta-text">English · French · Arabic</span>
-    </div>
-    <div class="hero-meta-item">
-      <div class="hero-meta-dot"></div>
-      <span class="hero-meta-text"><a href="mailto:Meddybayed@gmail.com" style="color:inherit;border-bottom:1px solid rgba(255,255,255,0.2);">Meddybayed@gmail.com</a></span>
-    </div>
-  </div>
-    </div>
-    <div class="hero-photo-wrap">
-      <div class="hero-photo">
-        <img src="/photo.jpg" alt="Meddy Ben Ayed"/>
-      </div>
-    </div>
+<section class="dive" data-nav="transparent #0b1a1c">
+  <div class="stage">
+    <h1 class="name"><span>Meddy</span> <span>Ben Ayed</span></h1>
+    <p class="lede">Autonomous systems and robotics.</p>
+    <div class="water" aria-hidden="true"><p class="name"><span>Meddy</span> <span>Ben Ayed</span></p></div>
+    <canvas aria-hidden="true"></canvas>
+    <ul class="facts">
+      <li>Bahar Systems<br/>Co-founder, CEO</li>
+      <li>Fremont, CA<br/>English, French, Arabic</li>
+      <li>Pictured: glider airframe,<br/>Caelus Industries</li>
+      <li class="mail"><a class="line" href="mailto:Meddybayed@gmail.com">Meddybayed@gmail.com</a></li>
+    </ul>
   </div>
 </section>
 
-<hr class="section-divider"/>
-
-<!-- ─── EXPERIENCE ─── -->
-<section class="section" id="experience">
-  <div class="section-label">Experience</div>
-  <div class="timeline">
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-date">Fall 2024<br/>May 2025</div>
-      </div>
-      <div class="timeline-divider"></div>
-      <div class="timeline-right">
-        <div class="timeline-org">Caelus Industries</div>
-        <div class="timeline-role">HEAD OF ENGINEERING</div>
-        <div class="timeline-bullets">
-          <div class="timeline-bullet">Secured $15M+ in letters of intent and raised $240K in pre-seed funding.</div>
-          <div class="timeline-bullet">Designed an ecosystem of autonomous defense solutions for the maritime domain including a hybrid drone capable of transitioning between flight and water for ISR operations.</div>
-          <div class="timeline-bullet">Led all technical development of Mukagen — a multi-sensor counter-UAS system integrating 24GHz FMCW radar DSP, EO tracking (YOLOv8n, 98.2% mAP50), Extended Kalman Filter sensor fusion, and VLM threat classification (Florence-2) on a 5-process ZMQ pipeline deployed on NVIDIA Jetson Orin NX.</div>
-          <div class="timeline-bullet">Pitched Caelus to Tim Draper and defense/aerospace investors at the DraperU Entrepreneurship Residency in San Mateo.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-date">June 2024<br/>Feb 2025</div>
-      </div>
-      <div class="timeline-divider"></div>
-      <div class="timeline-right">
-        <div class="timeline-org">Horizon Avionics</div>
-        <div class="timeline-role">FOUNDER & CEO</div>
-        <div class="timeline-bullets">
-          <div class="timeline-bullet">Founded startup designing and selling flight computers for rockets and drones.</div>
-          <div class="timeline-bullet">Led a team of 10+ engineers through 500+ hours of R&D; secured 4 corporate partnerships.</div>
-          <div class="timeline-bullet">Built the website, grew sales, hosted rocketry events, and supported teams competing in the American Rocketry Challenge.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-date">June 2025<br/>Aug 2025</div>
-      </div>
-      <div class="timeline-divider"></div>
-      <div class="timeline-right">
-        <div class="timeline-org">Hayward Flight</div>
-        <div class="timeline-role">ENGINEERING INTERN</div>
-        <div class="timeline-bullets">
-          <div class="timeline-bullet">Assisted with aircraft repair, designed and wired security camera systems, developed the company website, and digitized their waivers and forms.</div>
-          <div class="timeline-bullet">Cold called to expand business; gained hands-on experience with aircraft and consumer relations.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-date">Summer 2025</div>
-      </div>
-      <div class="timeline-divider"></div>
-      <div class="timeline-right">
-        <div class="timeline-org">Kohi Gum Automation Engineering</div>
-        <div class="timeline-role">ENGINEERING INTERN</div>
-        <div class="timeline-bullets">
-          <div class="timeline-bullet">Designed new production machines to better produce caffeinated energy gum and assisted with automation projects that optimized efficiency ahead of product launch.</div>
-          <div class="timeline-bullet">Strengthened CAD, prototyping, and teamwork skills in a manufacturing environment.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-date">Summers 2023<br/>Feb 2025</div>
-      </div>
-      <div class="timeline-divider"></div>
-      <div class="timeline-right">
-        <div class="timeline-org">Autoservice AI</div>
-        <div class="timeline-role">ENGINEERING INTERN</div>
-        <div class="timeline-bullets">
-          <div class="timeline-bullet">Designed and tested AI systems for automotive dealerships; tested models and released bug patches.</div>
-          <div class="timeline-bullet">Landed 20+ clients, attended a Ford/MOPAR conference, and earned a commendation from the CTO for technical and business impact.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-date">Summer 2024</div>
-      </div>
-      <div class="timeline-divider"></div>
-      <div class="timeline-right">
-        <div class="timeline-org">Stanford iGEM Bioengineering</div>
-        <div class="timeline-role">RESEARCHER</div>
-        <div class="timeline-bullets">
-          <div class="timeline-bullet">Conducted CRISPR research under a Stanford mentor, designing a lightweight noninvasive device to monitor blood vessel health.</div>
-          <div class="timeline-bullet">Ran experiments and presented findings to judges in a competitive setting.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-date">Summer 2025</div>
-      </div>
-      <div class="timeline-divider"></div>
-      <div class="timeline-right">
-        <div class="timeline-org">Cal Poly SLO</div>
-        <div class="timeline-role">RESEARCHER · ENGINEERING POSSIBILITIES PROGRAM</div>
-        <div class="timeline-bullets">
-          <div class="timeline-bullet">Explored engineering disciplines through hands-on labs in a summer residential college program.</div>
-          <div class="timeline-bullet">Programmed NVIDIA Jetson Nanos for autonomous vehicle guidance control and used CAD tools to design plastic molds for casting.</div>
-        </div>
-      </div>
-    </div>
-
+<section class="bahar wrap" id="experience" data-nav="#042a30 #ffffff">
+  <h2>Gannet flies, lands on the water, and submerges.</h2>
+  <div class="bahar-did">
+    <p class="who">Bahar Systems<br/>Co-founder, CEO</p>
+    <p>Developed Gannet, a hybrid air-water drone for surveillance and inspection.</p>
+    <p>Designed a blended-wing airframe with proprietary mechanisms for underwater efficiency.</p>
+    <p>Built parametric optimization software to develop optimized designs with high-fidelity checks.</p>
   </div>
 </section>
 
-<hr class="section-divider"/>
-
-<!-- ─── PROJECTS ─── -->
-<section class="section" id="projects">
-  <div class="section-label">Projects & Leadership</div>
-  <div class="projects-grid">
-
-    <div class="project-card">
-      <div class="project-tag">NONPROFIT · STEM EDUCATION</div>
-      <div class="project-title">Space Pickles Rocketry NPO</div>
-      <p class="project-body">Founded nonprofit that has raised $20K+ to fund rockets and teach STEM topics to low-income communities through partnerships with SEWA International, NASA, and the DoD. Hosted camps teaching 500+ elementary students about physics, CAD, dynamics simulations, and rocketry. Mentored middle school and international teams.</p>
-      <div class="project-footer">
-        <div class="project-skills">
-          <span class="project-skill">Rocketry</span>
-          <span class="project-skill">CAD</span>
-          <span class="project-skill">STEM Education</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-tag">NASA/DOD PARTNER · CAMP DIRECTOR</div>
-      <div class="project-title">AstroCamps</div>
-      <p class="project-body">Selected as one of 70 global sites to partner with NASA and the DoD to run AstroCamps rocketry summer camps. Organized logistics, built a curriculum, taught physics fundamentals to elementary students, and helped them design and launch rockets.</p>
-      <div class="project-footer">
-        <div class="project-skills">
-          <span class="project-skill">Curriculum Design</span>
-          <span class="project-skill">Rocketry</span>
-          <span class="project-skill">Leadership</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-tag">SOCIAL IMPACT · WEB / PRODUCT</div>
-      <div class="project-title">Payallio</div>
-      <p class="project-body">Created a QR code platform to facilitate in-person, cashless donations for homeless individuals in an increasingly digital society. Built a web portal to manage donations and balances per individual, launched Payalio.com, submitted a provisional patent, and presented to Oakland City Hall.</p>
-      <div class="project-footer">
-        <div class="project-skills">
-          <span class="project-skill">Full-Stack</span>
-          <span class="project-skill">Product Design</span>
-          <span class="project-skill">Patent</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-tag">HARDWARE · AEROSPACE</div>
-      <div class="project-title">UAV Drone Design</div>
-      <p class="project-body">Worked with a team to design, budget, and build fixed-wing UAV drones. Ran computational fluid dynamic (CFD) simulations to optimize lift-to-drag ratio and minimize energy consumption across both aerodynamic and electronic systems.</p>
-      <div class="project-footer">
-        <div class="project-skills">
-          <span class="project-skill">CFD</span>
-          <span class="project-skill">CAD</span>
-          <span class="project-skill">Avionics</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-tag">MECHANICAL · INDEPENDENT</div>
-      <div class="project-title">Hybrid Go-Kart</div>
-      <p class="project-body">Independently designed and built a hybrid go-kart. Engineered a novel method to combine power from two independent powertrains rotating at different RPMs and merge their output to a single drive axle — solving a real mechanical coupling problem from scratch.</p>
-      <div class="project-footer">
-        <div class="project-skills">
-          <span class="project-skill">Mechanical Design</span>
-          <span class="project-skill">Drivetrain</span>
-          <span class="project-skill">CAD</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-tag">ATHLETICS · COMMUNITY</div>
-      <div class="project-title">SNAP Kids — Special Needs Aquatics</div>
-      <p class="project-body">Volunteer swim instructor for kids with disabilities since 2022. Created adaptive activities for a wide range of disabilities, built an inclusive environment, and developed lifelong water safety skills. Varsity swimmer and 3-year letterman advancing to MVAL Championships.</p>
-      <div class="project-footer">
-        <div class="project-skills">
-          <span class="project-skill">Adaptive Teaching</span>
-          <span class="project-skill">Varsity Swimming</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-tag">PROPULSION · EXPERIMENTAL</div>
-      <div class="project-title">Experimental Propellant Design</div>
-      <p class="project-body">Building experimental solid rocket motors from scratch — custom propellant formulation, grain casting, hardware assembly, and static fire testing with instrumented thrust measurement.</p>
-      <div class="project-footer">
-        <div class="project-skills">
-          <span class="project-skill">Propulsion</span>
-          <span class="project-skill">Chemistry</span>
-          <span class="project-skill">Rocketry</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
+<section class="stagephoto" data-nav="#042a30 #ffffff">
+  <img src="/img/stage.webp" width="1646" height="1267" alt="Meddy Ben Ayed speaking on stage to a seated audience" loading="lazy"/>
+  <p>Life's outcome mirrors your outlook.</p>
 </section>
 
-<hr class="section-divider"/>
+<section class="work wrap" data-nav="#ffffff #0b1a1c">
+  <h2>Experience</h2>
 
-<!-- ─── EDUCATION ─── -->
-<section class="section" id="education">
-  <div class="section-label">Education</div>
-  <div class="edu-grid">
-
-    <div class="edu-item">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-        <div class="edu-school">Purdue University</div>
-        <div class="edu-meta">West Lafayette, IN · Aug 2026 – May 2030</div>
-      </div>
-      <div class="edu-detail">B.S. Mechanical Engineering · College of Engineering</div>
-      <div class="edu-detail" style="margin-top:6px;color:rgba(255,255,255,0.35)">Incoming Freshman · Fall 2026</div>
+  <article class="lead">
+    <figure class="wide"><img src="/img/yemoja.webp" width="1584" height="672" loading="lazy" alt="Yemoja, a dark twin-hulled uncrewed boat, moving across open water"/><figcaption>Yemoja</figcaption></figure>
+    <header>
+      <h3>Caelus Industries</h3>
+      <p>Head of Engineering<br/>Fall 2024 to May 2025</p>
+    </header>
+    <dl>
+      <div><dt>in letters of intent</dt><dd>$15M+</dd></div>
+      <div><dt>raised in pre-seed funding</dt><dd>$240K</dd></div>
+    </dl>
+    <div class="did">
+      <p>Designed an ecosystem of autonomous defense solutions for the maritime domain including a hybrid drone capable of transitioning between flight and water for ISR operations.</p>
+      <p>Led all technical development of Mukagen, a multi-sensor counter-UAS system integrating 24GHz FMCW radar DSP, EO tracking (YOLOv8n, 98.2% mAP50), Extended Kalman Filter sensor fusion, and VLM threat classification (Florence-2) on a 5-process ZMQ pipeline deployed on NVIDIA Jetson Orin NX.</p>
+      <p>Pitched Caelus to Tim Draper and defense/aerospace investors at the DraperU Entrepreneurship Residency in San Mateo.</p>
+      <p><a class="line more" href="/gallery/caelus">See the Caelus files</a></p>
     </div>
+  </article>
 
-    <div class="edu-item">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-        <div class="edu-school">American High School</div>
-        <div class="edu-meta">Fremont, CA · June 2026</div>
-      </div>
-      <div class="edu-detail">Advanced Courses: AP Computer Science A (4), AP Physics C, AP Calculus BC, AP US History (4), AP Government, AP Macroeconomics, AP Environmental Science · Honors Digital Electronics · Honors Principles of Engineering (PLTW)</div>
-      <div class="edu-detail" style="margin-top:6px">SAT: 1540</div>
-      <div class="edu-detail" style="margin-top:6px;color:rgba(255,255,255,0.35)">NCS Scholar Athlete · MVAL Sectionals · Far Western Swim Championships · Junior Olympics</div>
-    </div>
-
-    <div class="edu-item">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-        <div class="edu-school">College Dual Enrollment</div>
-        <div class="edu-meta">Summer 2024 – 2025</div>
-      </div>
-      <div class="edu-detail">CIS 36A: Intro to Programming Using Java — A (4 units) · GEOG C155: Intro to GIS with Lab — A (3 units)</div>
-    </div>
-
-    <div class="edu-item">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-        <div class="edu-school">DraperU Entrepreneurship Residency</div>
-        <div class="edu-meta">San Mateo, CA · Summer 2025</div>
-      </div>
-      <div class="edu-detail">Selected for competitive 5-week residency. Pitched Caelus Industries to Tim Draper and a panel of defense and aerospace investors. Networked with venture capitalists and deep-tech industry leaders.</div>
-    </div>
-
-  </div>
-</section>
-
-<hr class="section-divider"/>
-
-<!-- ─── SKILLS ─── -->
-<section class="section">
-  <div class="section-label">Skills</div>
-  <div class="skills-grid">
-    <div>
-      <div class="skill-group-label">PROGRAMMING</div>
-      <div class="skill-list">
-        <div class="skill-item">Python</div>
-        <div class="skill-item">Java</div>
-        <div class="skill-item">C++</div>
-        <div class="skill-item">Arduino</div>
-      </div>
+  <article class="horizon">
+    <div class="boards">
+      <img src="/img/board-front.webp" width="532" height="877" loading="lazy" alt="Front of a Horizon Avionics flight computer circuit board"/>
+      <img src="/img/board-back.webp" width="428" height="700" loading="lazy" alt="Back of the flight computer circuit board"/>
     </div>
     <div>
-      <div class="skill-group-label">TOOLS & HARDWARE</div>
-      <div class="skill-list">
-        <div class="skill-item">CAD (Fusion 360 / SolidWorks)</div>
-        <div class="skill-item">ESRI GIS Software</div>
-        <div class="skill-item">NVIDIA Jetson (Orin NX, Nano)</div>
-        <div class="skill-item">Radar DSP / Sensor Fusion</div>
+      <header>
+        <h3>Horizon Avionics</h3>
+        <p>Founder and CEO<br/>June 2024 to Feb 2025</p>
+      </header>
+      <div class="did">
+        <p>Founded startup designing and selling flight computers for rockets and drones.</p>
+        <p>Led a team of 10+ engineers through 500+ hours of R&amp;D; secured 4 corporate partnerships.</p>
+        <p>Built the website, grew sales, hosted rocketry events, and supported teams competing in the American Rocketry Challenge.</p>
+        <p><a class="line more" href="/gallery/horizon-avionics">See the Horizon files</a></p>
       </div>
     </div>
-    <div>
-      <div class="skill-group-label">AI / ML</div>
-      <div class="skill-list">
-        <div class="skill-item">YOLOv8 / ONNX / TensorRT</div>
-        <div class="skill-item">Florence-2 (VLM)</div>
-        <div class="skill-item">Extended Kalman Filter</div>
-        <div class="skill-item">ZMQ Pipeline Architecture</div>
+  </article>
+
+  <ul class="roles">
+    {roles.map(r => (
+      <li>
+        <h3>{r.org}</h3>
+        <p class="meta">{r.role}<br/>{r.when}</p>
+        <div class="did">{r.did.map(d => <p>{d}</p>)}</div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="rockets" id="projects" data-nav="#060303 #ffffff">
+  <img class="launch" src="/img/launch.webp" width="1215" height="2160" loading="lazy" alt="A rocket igniting on its launch rail at night, throwing a pink-white plume"/>
+  <p class="credit">Photo: @luo.shaoen</p>
+  <div class="wrap rockets-text">
+    <h2>Space Pickles Rocketry</h2>
+    <p class="big">A nonprofit I founded that has raised $20K+ to fund rockets and teach STEM topics to low-income communities.</p>
+    <div class="trio">
+      <p>Partnerships with SEWA International, NASA, and the DoD. Hosted camps teaching 500+ elementary students about physics, CAD, dynamics simulations, and rocketry. Mentored middle school and international teams.</p>
+      <div>
+        <h3>AstroCamps</h3>
+        <p>Selected as one of 70 global sites to partner with NASA and the DoD to run AstroCamps rocketry summer camps. Organized logistics, built a curriculum, taught physics fundamentals to elementary students, and helped them design and launch rockets.</p>
+      </div>
+      <div>
+        <h3>Experimental propellant</h3>
+        <p>Building experimental solid rocket motors from scratch: custom propellant formulation, grain casting, hardware assembly, and static fire testing with instrumented thrust measurement.</p>
       </div>
     </div>
-    <div>
-      <div class="skill-group-label">LANGUAGES</div>
-      <div class="skill-list">
-        <div class="skill-item">English (native)</div>
-        <div class="skill-item">French (native)</div>
-        <div class="skill-item">Arabic (native)</div>
-      </div>
-    </div>
+    <p><a class="line more" href="/gallery/space-pickles">See the launches</a></p>
   </div>
 </section>
 
-<hr class="section-divider"/>
-
-<!-- ─── CONTACT ─── -->
-<div class="contact-section" id="contact">
-  <div class="contact-heading">
-    Let's build<br/><em>something worth building.</em>
-  </div>
-  <div class="contact-links">
-    <a href="mailto:Meddybayed@gmail.com" class="contact-link">Meddybayed@gmail.com</a>
-    <a href="tel:6506905743" class="contact-link">650-690-5743</a>
-    <a href="https://linkedin.com/in/meddybayed" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
-  </div>
+<div class="strip" data-nav="#ffffff #0b1a1c">
+  <img src="/img/field.webp" width="1800" height="1013" loading="lazy" alt="Launch day from the air: a crowd, canopies and tables on a gravel field"/>
+  <img src="/img/build.webp" width="600" height="800" loading="lazy" alt="Students assembling a rocket at a classroom table"/>
+  <img src="/img/bench.webp" width="1000" height="1333" loading="lazy" alt="A tall green rocket standing in a workshop"/>
+  <img src="/img/pad.webp" width="600" height="800" loading="lazy" alt="Black rocket on its launch rail in daylight"/>
 </div>
 
+<section class="wrap others" data-nav="#ffffff #0b1a1c">
+  <h2>Other projects</h2>
+  <div class="pairs">
+    {projects.map(p => (
+      <article>
+        <h3>{p.name}</h3>
+        <p class="meta">{p.kind}</p>
+        <p>{p.text}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="wrap school" id="education">
+  <h2>Education</h2>
+  <ul class="roles">
+    {schools.map(s => (
+      <li>
+        <h3>{s.name}</h3>
+        <p class="meta">{s.where && <>{s.where}<br/></>}{s.when}</p>
+        <div class="did">{s.text.map(t => <p>{t}</p>)}</div>
+      </li>
+    ))}
+  </ul>
+  <dl class="skills">
+    {skills.map(([k, list]) => (
+      <div><dt>{k}</dt>{list.map(x => <dd>{x}</dd>)}</div>
+    ))}
+  </dl>
+</section>
+
 </Layout>
+
+<script>
+  import '../scripts/dive.ts';
+</script>
+
+<style>
+/* ── The dive ─────────────────────────────── */
+.dive { height: 260svh; background: var(--sky); }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; --wd: 118%; --dark: 0; }
+.name {
+  position: absolute; left: calc(var(--gut) - .05em); top: calc(70% + .235em); translate: 0 -100%;
+  font-size: min(16.2vw, 37svh); font-weight: 760; font-stretch: var(--wd); line-height: .8; letter-spacing: var(--ls, -.05em); word-spacing: .05em; white-space: nowrap;
+}
+.name span { display: block; }
+.water {
+  position: absolute; inset: 0; color: var(--sky);
+  background: linear-gradient(var(--sea), var(--deep));
+  clip-path: polygon(0 70%, 100% 70%, 100% 100%, 0 100%);
+}
+.water::before { content: ''; position: absolute; inset: 0; background: var(--deep); opacity: var(--dark); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; pointer-events: none; }
+canvas.is-ready { opacity: 1; }
+.lede { position: absolute; left: var(--gut); top: 84px; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.2; font-weight: 540; max-width: 14em; }
+.facts { position: absolute; inset: auto var(--gut) 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; color: #fff; font-size: 16px; line-height: 1.4; opacity: calc(1 - var(--dark) * 1.8); }
+
+/* ── Bahar ────────────────────────────────── */
+.bahar { background: var(--deep); color: #fff; padding-block: clamp(48px, 6vw, 96px) var(--gap); display: grid; grid-template-columns: 7fr 4fr; gap: 48px clamp(32px, 6vw, 112px); align-items: end; }
+.bahar h2 { font-size: clamp(42px, 8vw, 140px); line-height: .94; }
+.bahar-did { display: grid; gap: 22px; font-size: clamp(18px, 1.45vw, 23px); line-height: 1.4; }
+.who { color: var(--sky); font-weight: 600; }
+.stagephoto { position: relative; background: var(--deep); color: #fff; }
+.stagephoto::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(4 42 48 / .92) 88%); }
+.stagephoto p { z-index: 1; position: absolute; left: var(--gut); bottom: clamp(20px, 3vw, 44px); font-size: clamp(22px, 3.4vw, 56px); font-weight: 600; letter-spacing: -.025em; line-height: 1; }
+.stagephoto img { width: 100%; height: min(94svh, 72vw); object-fit: cover; object-position: 50% 62%; }
+
+/* ── Experience ───────────────────────────── */
+.work, .others, .school { padding-block: var(--gap) 0; }
+.work > h2, .others h2, .school h2 { margin-bottom: clamp(36px, 5vw, 80px); }
+.did { display: grid; gap: 14px; max-width: 62ch; }
+.lead .did, .horizon .did, .pairs p:last-child { font-size: clamp(17px, 1.3vw, 21px); line-height: 1.48; }
+.more { font-weight: 600; }
+figure { position: relative; }
+figure img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { position: absolute; left: 18px; bottom: 14px; color: var(--ink); font-weight: 600; }
+
+.lead { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(24px, 3vw, 48px) clamp(16px, 2vw, 32px); }
+.lead header, .lead .wide { grid-column: 1 / -1; }
+.lead header, .horizon header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; }
+.lead header p, .horizon header p { font-weight: 540; line-height: 1.4; }
+.lead h3, .horizon h3 { font-size: clamp(32px, 4.4vw, 72px); letter-spacing: -.035em; line-height: .98; font-stretch: 108%; }
+.lead .wide { margin-inline: calc(var(--gut) * -1); aspect-ratio: 1584 / 672; overflow: hidden; }
+.lead .wide figcaption { left: var(--gut); }
+dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.lead dl { grid-column: 1 / 6; display: grid; gap: 32px; align-content: start; }
+.lead dd { font-size: clamp(56px, 8.4vw, 144px); font-weight: 700; font-stretch: 88%; letter-spacing: -.05em; line-height: .86; }
+.lead dt { margin-top: 12px; font-weight: 540; }
+.lead .did { grid-column: 7 / -1; }
+
+.horizon { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 112px); align-items: center; margin-block: var(--gap); }
+.horizon header { margin-bottom: 36px; }
+.boards { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 6%; }
+.boards img { width: 100%; height: auto; filter: drop-shadow(0 18px 18px rgb(11 26 28 / .28)); }
+.boards img:first-child { margin-bottom: 22%; }
+
+.roles { border-top: 2px solid var(--ink); }
+.roles li { display: grid; grid-template-columns: 5fr 3fr 6fr; gap: 10px clamp(20px, 3vw, 56px); padding-block: 28px 34px; border-bottom: 1px solid var(--rule); }
+.meta { color: var(--soft); line-height: 1.45; }
+
+/* ── Rockets ──────────────────────────────── */
+.rockets { position: relative; background: #060303; color: #fff; margin-top: var(--gap); overflow: hidden; }
+.launch { position: absolute; right: 0; top: 0; height: 100%; width: 56%; object-fit: cover; object-position: 50% 82%; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+.credit { position: absolute; z-index: 1; right: var(--gut); bottom: 14px; font-size: 14px; }
+.rockets-text { position: relative; padding-block: var(--gap); min-height: 118svh; display: grid; align-content: space-between; gap: 56px; }
+.rockets h2 { font-size: clamp(44px, 8.6vw, 150px); line-height: 1; max-width: 8ch; }
+.big { font-size: clamp(22px, 2.3vw, 36px); line-height: 1.22; font-weight: 500; max-width: 21em; }
+.trio { display: grid; gap: 28px; max-width: 34em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.48; }
+.trio h3 { margin-bottom: 8px; }
+.strip { display: grid; grid-template-columns: 2.37fr 1fr 1fr 1fr; }
+.strip img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.strip img:first-child { aspect-ratio: 16 / 9; }
+
+/* ── Projects, school ─────────────────────── */
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 88px) clamp(28px, 6vw, 112px); }
+.pairs h3 { font-size: clamp(28px, 3.2vw, 52px); letter-spacing: -.025em; word-spacing: .06em; }
+.pairs .meta { margin: 10px 0 16px; }
+.pairs p { max-width: 58ch; }
+.school { padding-bottom: var(--gap); }
+.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 28px; margin-top: clamp(48px, 6vw, 96px); }
+.skills > div { display: block; }
+.skills dt { font-weight: 640; font-size: 20px; margin-bottom: 10px; }
+.skills dd { padding-block: 3px; }
+
+@media (max-width: 900px) {
+  .bahar, .horizon, .pairs { grid-template-columns: 1fr; }
+  .lead dl, .lead .did { grid-column: 1 / -1; }
+  .lead dl { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .roles li { grid-template-columns: 1fr; }
+  .roles .did { margin-top: 6px; }
+  .skills { grid-template-columns: 1fr 1fr; }
+  .boards { max-width: 420px; }
+}
+@media (max-width: 720px) {
+  .dive { height: 220svh; }
+  .name { font-size: 16.4vw; }
+  .facts li { white-space: nowrap; }
+  .facts li:nth-child(2), .facts li:nth-child(3) { display: none; }
+  .stagephoto img { height: 78vw; }
+  .lead .wide { aspect-ratio: 4 / 3; }
+  .launch { position: static; width: 100%; height: 118vw; object-position: 50% 78%; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+  .credit { position: relative; right: auto; bottom: auto; padding: 0 var(--gut); }
+  .rockets-text { min-height: 0; padding-top: 24px; gap: 32px; }
+  .strip { grid-template-columns: repeat(3, 1fr); }
+  .strip img:first-child { grid-column: 1 / -1; }
+}
+/* Slow drift on scroll, in browsers that support it */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stagephoto { overflow: hidden; }
+    .stagephoto img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .boards img { animation: drift linear both; animation-timeline: view(); --from: 70px; }
+    .boards img:last-child { --from: 150px; }
+  }
+}
+@keyframes settle { from { transform: scale(1.14); } }
+@keyframes drift { from { transform: translateY(var(--from)); } to { transform: translateY(calc(var(--from) * -.6)); } }
+@media (prefers-reduced-motion: reduce) {
+  .dive { height: 100svh; }
+}
+</style>

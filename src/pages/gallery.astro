@@ -1,96 +1,47 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { projects } from '../data/gallery.ts';
+import { projects, thumb } from '../data/gallery.ts';
+
+const count = (n: number) => (n === 0 ? 'Files coming soon' : `${n} file${n === 1 ? '' : 's'}`);
 ---
-<Layout title="Gallery" description="Media, files, and project documentation from Meddy Ben Ayed — Caelus Industries, Space Pickles Rocketry, Horizon Avionics, and more." canonical="/gallery">
+<Layout title="Gallery" description="Media, files, and project documentation from Meddy Ben Ayed: Bahar Systems, Caelus Industries, Space Pickles Rocketry, Horizon Avionics, and more." canonical="/gallery">
 
-<div class="page-content">
-  <div style="margin-bottom:56px;">
-    <div class="section-label">GALLERY</div>
-    <h1 style="font-family:var(--font-sans);font-size:clamp(36px,5vw,60px);font-weight:600;letter-spacing:-1.5px;line-height:1.05;color:var(--white);">Project files &amp; media</h1>
-  </div>
-
-  <div class="gallery-grid">
-    {projects.filter(p => !['payallio', 'uav-drone', 'go-kart'].includes(p.slug)).map(project => (
-      <a href={`/gallery/${project.slug}`} class="gallery-card">
-        <div class="gallery-card-img">
-          {project.cover
-            ? <img src={`/gallery/${project.slug}/${encodeURI(project.cover)}`} alt={project.title} style="width:100%;height:100%;object-fit:cover;display:block;"/>
-            : <span class="gallery-card-placeholder">{project.slug.toUpperCase()}</span>
-          }
-        </div>
-        <div class="gallery-card-body">
-          <div class="gallery-card-title">{project.title}</div>
-          <div class="gallery-card-desc">{project.description}</div>
-          <div class="gallery-card-meta">
-            {project.files.length === 0
-              ? <span>No files yet</span>
-              : <span>{project.files.length} file{project.files.length !== 1 ? 's' : ''}</span>
-            }
-            <span class="gallery-card-arrow">→</span>
+<div class="wrap page">
+  <h1>Project files and media</h1>
+  <ul>
+    {projects.filter(p => p.listed).map(p => (
+      <li>
+        <a href={`/gallery/${p.slug}`}>
+          <div class:list={['cover', p.slug]}>
+            {p.cover
+              ? <img src={thumb(p.slug, p.cover)} alt="" style={`view-transition-name:cover-${p.slug}`}/>
+              : <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="#f5cd45"/><path d="M0 300C70 280 130 280 200 298s130 18 200 0 130-18 200 0 130 18 200 0V500H0Z" fill="#07444a"/></svg>}
           </div>
-        </div>
-      </a>
+          <div class="text">
+            <h2>{p.title}</h2>
+            <p class="count">{count(p.files.length)}</p>
+            <p>{p.description}</p>
+          </div>
+        </a>
+      </li>
     ))}
-  </div>
+  </ul>
 </div>
 
 </Layout>
 
 <style>
-.page-content {
-  max-width: var(--max); margin: 0 auto;
-  padding: 100px 40px 80px;
-}
-@media (max-width: 640px) {
-  .page-content { padding: 90px 20px 60px; }
-}
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-}
-@media (max-width: 640px) {
-  .gallery-grid { grid-template-columns: 1fr; }
-}
-.gallery-card {
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 4px;
-  overflow: hidden;
-  display: flex; flex-direction: column;
-  transition: border-color 0.2s;
-  text-decoration: none;
-}
-.gallery-card:hover { border-color: rgba(255,255,255,0.22); }
-.gallery-card-img {
-  width: 100%; aspect-ratio: 16/9;
-  background: #0a0a0a;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
-}
-.gallery-card-placeholder {
-  font-family: var(--font-mono); font-size: 10px;
-  letter-spacing: 0.18em; color: rgba(255,255,255,0.12);
-}
-.gallery-card-body {
-  padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1;
-}
-.gallery-card-title {
-  font-family: var(--font-sans); font-size: 17px; font-weight: 500;
-  color: var(--white);
-}
-.gallery-card-desc {
-  font-family: var(--font-body); font-size: 13px;
-  line-height: 1.6; color: rgba(255,255,255,0.55);
-  flex: 1;
-}
-.gallery-card-meta {
-  display: flex; justify-content: space-between; align-items: center;
-  font-family: var(--font-mono); font-size: 11px;
-  color: rgba(255,255,255,0.35);
-  padding-top: 10px;
-  border-top: 1px solid rgba(255,255,255,0.06);
-}
-.gallery-card-arrow { color: rgba(255,255,255,0.5); }
-.gallery-card:hover .gallery-card-arrow { color: var(--white); }
+.page { padding-block: clamp(110px, 12vw, 190px) var(--gap); }
+h1 { font-size: clamp(44px, 8vw, 140px); font-stretch: 112%; letter-spacing: -.045em; line-height: .92; max-width: 11ch; margin-bottom: clamp(48px, 7vw, 112px); }
+ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(44px, 5vw, 88px) clamp(20px, 2.6vw, 44px); }
+.cover { aspect-ratio: 8 / 5; overflow: hidden; background: var(--ink); }
+.cover img, .cover svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
+.space-pickles img { object-position: 50% 78%; }
+.horizon-avionics img { object-position: 50% 0; }
+a:hover .cover > * { transform: scale(1.04); }
+.text { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: baseline; margin-top: 18px; }
+h2 { font-size: clamp(26px, 2.8vw, 44px); font-stretch: 100%; letter-spacing: -.03em; }
+.count { color: var(--soft); }
+.text p:last-child { grid-column: 1 / -1; max-width: 56ch; }
+@media (max-width: 720px) { ul { grid-template-columns: 1fr; } }
 </style>

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://meddybenayed.com/sitemap-index.xml
