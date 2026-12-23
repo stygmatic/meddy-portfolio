@@ -108,6 +108,10 @@ const modalTitle = document.getElementById('modal-title');
 const modalBody = document.getElementById('modal-body');
 const modalClose = document.getElementById('modal-close');
 
+// Keep the keyboard inside the viewer: everything else on the page is inert while it is open.
+document.body.appendChild(modal);
+const behind = on => { for (const el of document.body.children) if (el !== modal) el.inert = on; };
+
 let stopAnim = null;
 let opener = null;
 
@@ -115,6 +119,7 @@ function closeModal() {
   if (stopAnim) { stopAnim(); stopAnim = null; }
   modal.style.display = 'none';
   document.documentElement.style.overflow = '';
+  behind(false);
   if (opener) { opener.focus(); opener = null; }
   modalBody.innerHTML = '';
   modalBody.style.alignItems = 'center';
@@ -149,6 +154,7 @@ document.querySelectorAll('.file-tile').forEach(tile => {
     modal.style.display = 'flex';
     document.documentElement.style.overflow = 'hidden';
     opener = tile;
+    behind(true);
     modalClose.focus();
 
     if (type === 'image') {
@@ -181,6 +187,7 @@ document.querySelectorAll('.file-tile').forEach(tile => {
     } else if (type === 'pdf') {
       const iframe = document.createElement('iframe');
       iframe.style.cssText = 'width:100%;height:calc(100vh - 110px);border:none;';
+      iframe.title = name;
       iframe.src = url;
       modalBody.appendChild(iframe);
 
@@ -222,6 +229,7 @@ document.querySelectorAll('.file-tile').forEach(tile => {
         container.appendChild(canvas);
 
         setTimeout(() => {
+          if (!container.isConnected) return; // closed while loading
           const w = container.offsetWidth || 800;
           const h = container.offsetHeight || 600;
           canvas.width = w; canvas.height = h;
@@ -259,7 +267,7 @@ document.querySelectorAll('.file-tile').forEach(tile => {
           });
 
           let running = true;
-          stopAnim = () => { running = false; };
+          stopAnim = () => { running = false; controls.dispose(); renderer.dispose(); };
           (function animate() {
             if (!running) return;
             requestAnimationFrame(animate);

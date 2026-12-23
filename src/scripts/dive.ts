@@ -191,8 +191,9 @@ if (!calm) {
 }
 
 // Packed model, painted and trimmed from the CAD by scripts/bake-gannet.mjs
-if (renderer) {
-  const buf = await fetch('/models/gannet.bin').then(r => r.arrayBuffer());
+// Without it the opening still works, just with no aircraft.
+const buf = renderer && await fetch('/models/gannet.bin').then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+if (buf) {
   const [nv, ni] = new Uint32Array(buf, 0, 2), geo = new THREE.BufferGeometry();
   const at = (o: number) => 8 + nv * o;
   geo.setAttribute('position', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int16Array(buf, at(0), nv * 4), 4), 3, 0, true));
